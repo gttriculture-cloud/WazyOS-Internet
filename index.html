@@ -679,7 +679,7 @@ footer{border-top:1px solid var(--line-soft); padding:60px clamp(20px,5vw,64px) 
     <div class="sub-head reveal">
       <span class="sub-eyebrow">Roaming</span>
       <h3>Take your data with you.</h3>
-      <p>Short-term data passes covering 96 countries — every EU and Caribbean nation included — across the Americas, Europe, Asia, the Middle East, Africa and Oceania. Pick a continent, then a destination, to see pricing, included calls &amp; texts, and network generation.</p>
+      <p>Short-term data passes covering 106 countries — every EU and Caribbean nation included — across the Americas, Europe, Asia, the Middle East, Africa and Oceania. Pick a continent, then a destination, to see pricing, included calls &amp; texts, and network generation.</p>
     </div>
 
     <!--
@@ -723,6 +723,25 @@ footer{border-top:1px solid var(--line-soft); padding:60px clamp(20px,5vw,64px) 
           <p>$460 GYD per minute for international calls, and $180 GYD per outgoing SMS. Incoming SMS remains free.</p>
         </div>
       </div>
+    </div>
+
+    <div class="sub-head reveal" style="margin-top:56px;">
+      <span class="sub-eyebrow">Store Locator</span>
+      <h3>Need a SIM, router or help in person?</h3>
+      <p>Find the nearest WazyOS store to pick up a device, swap a SIM, or get set up face-to-face.</p>
+    </div>
+    <div class="map-frame">
+      <div class="frame-label"><span class="d"></span> LIVE STORE MAP PREVIEW</div>
+      <div class="scan"></div>
+      <iframe src="https://gttriculture-cloud.github.io/WazyOS-Store-Map/" loading="lazy" title="WazyOS store locations map preview"></iframe>
+    </div>
+    <div class="coverage-copy">
+      <h3>Find a store near you</h3>
+      <p>The preview above is scrollable and live — for full addresses, opening hours and directions, open the full store map.</p>
+      <a href="https://gttriculture-cloud.github.io/WazyOS-Store-Map/" target="_blank" rel="noopener" class="btn btn-solid">
+        Open full store map
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -827,7 +846,7 @@ const homePlans = [
   {name:"Home 10", network:"4G/5G", down:10, up:5, price:4000},
   {name:"Home 20", network:"4G/5G", down:20, up:10, price:5999},
   {name:"Home 50", network:"4G/5G", down:50, up:15, price:9500},
-  {name:"Home 100", network:"5G", down:100, up:25, price:15000, featured:true, badge:"⭐"},
+  {name:"Home 100", network:"5G", down:100, up:20, price:15000, featured:true, badge:"⭐"},
 ];
 const mobilePrepaid = {
   headers:["Plan","Validity","Data","Local Voice","SMS","5G","5G+","Price (GYD)"],
@@ -1220,6 +1239,26 @@ const roamCountries = {
     provider:"Telkomsel", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
+  thailand: {
+    code:"th", name:"Thailand", continent:"Asia",
+    provider:"AIS (Advanced Info Service), True Corp", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  srilanka: {
+    code:"lk", name:"Sri Lanka", continent:"Asia",
+    provider:"Dialog Axiata, SLT-Mobitel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  maldives: {
+    code:"mv", name:"Maldives", continent:"Asia",
+    provider:"Dhiraagu, Ooredoo Maldives", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  macao: {
+    code:"mo", name:"Macao", continent:"Asia",
+    provider:"CTM (Companhia de Telecomunicações de Macau)", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
   taiwan: {
     code:"tw", name:"Taiwan", continent:"Asia",
     provider:"Chunghwa Telecom, Taiwan Mobile", generation:"5G roaming where available, 4G/4G+",
@@ -1276,6 +1315,26 @@ const roamCountries = {
     provider:"Emtel, my.t Mobile", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
+  ethiopia: {
+    code:"et", name:"Ethiopia", continent:"Africa",
+    provider:"Ethio telecom", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  zambia: {
+    code:"zm", name:"Zambia", continent:"Africa",
+    provider:"MTN Zambia", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  zimbabwe: {
+    code:"zw", name:"Zimbabwe", continent:"Africa",
+    provider:"Econet Wireless Zimbabwe", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  mali: {
+    code:"ml", name:"Mali", continent:"Africa",
+    provider:"Orange Mali, Malitel (Sotelma)", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
   /* ---- Oceania ---- */
   australia: {
     code:"au", name:"Australia", continent:"Oceania",
@@ -1290,6 +1349,16 @@ const roamCountries = {
   fiji: {
     code:"fj", name:"Fiji", continent:"Oceania",
     provider:"Vodafone Fiji, Digicel Fiji", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  tuvalu: {
+    code:"tv", name:"Tuvalu", continent:"Oceania",
+    provider:"Tuvalu Telecom", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  micronesia: {
+    code:"fm", name:"Micronesia", continent:"Oceania",
+    provider:"FSM Telecommunications Corporation (FSMTC)", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
 };
