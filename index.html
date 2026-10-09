@@ -322,10 +322,10 @@ img.flag-ic{
 /* Plan tables are built from CSS-grid rows (not <table>) so header and data
    columns share one grid-template-columns and can never drift out of alignment. */
 .plan-table{width:100%;}
-.ptable-inner{min-width:820px;}
+.ptable-inner{min-width:1040px;}
 .ptable-row{
   display:grid;
-  grid-template-columns: 1.35fr 0.95fr 1.9fr 0.85fr 0.55fr 0.55fr 0.95fr;
+  grid-template-columns: 1.2fr 0.9fr 1.8fr 0.8fr 0.6fr 0.7fr 0.45fr 0.45fr 0.85fr;
   align-items:center; column-gap:14px; padding:16px 18px; position:relative;
 }
 .ptable-row + .ptable-row{border-top:1px solid var(--line-soft);}
@@ -338,11 +338,9 @@ img.flag-ic{
 .pcell{font-size:14px; position:relative; z-index:1; min-width:0;}
 .pcell.plan{font-family:'Space Grotesk'; font-weight:600; font-size:15px;}
 .pcell.price{font-family:'JetBrains Mono'; font-weight:600;}
-.pcell:nth-child(5), .pcell:nth-child(6){text-align:center;}
-.ptable-row.prepaid8{grid-template-columns: 1.05fr 0.7fr 0.65fr 1.5fr 0.45fr 0.5fr 0.5fr 0.85fr;}
-.prepaid8-inner{min-width:920px;}
-.ptable-row.prepaid8 .pcell:nth-child(5), .ptable-row.prepaid8 .pcell:nth-child(6){text-align:left;}
-.ptable-row.prepaid8 .pcell:nth-child(6), .ptable-row.prepaid8 .pcell:nth-child(7){text-align:center;}
+.pcell.ctr{text-align:center;}
+.ptable-row.prepaid8{grid-template-columns: 1.05fr 0.7fr 0.65fr 1.5fr 0.45fr 0.55fr 0.6fr 0.4fr 0.4fr 0.8fr;}
+.prepaid8-inner{min-width:1220px;}
 .th-info{display:flex; align-items:center; justify-content:center; gap:5px;}
 .info-dot{
   position:relative; display:inline-flex; align-items:center; justify-content:center;
@@ -538,7 +536,7 @@ footer{border-top:1px solid var(--line-soft); padding:60px clamp(20px,5vw,64px) 
       <div class="sub-head reveal">
         <span class="sub-eyebrow">Fiber</span>
         <h3>Fiber to the home. Actually unlimited.</h3>
-        <p>Symmetrical speeds on every tier from Fiber 1G up. Pick a plan by what you actually do online — the bar below shows real headroom.</p>
+        <p>Whether you're a business or residential customer, we've got the best plans for you. Symmetrical speeds on every tier from Fiber 1G up. Pick a plan by what you actually do online — the bar below shows real headroom.</p>
       </div>
       <div class="plan-grid reveal-stagger" id="fiberGrid"></div>
     </div>
@@ -679,7 +677,7 @@ footer{border-top:1px solid var(--line-soft); padding:60px clamp(20px,5vw,64px) 
     <div class="sub-head reveal">
       <span class="sub-eyebrow">Roaming</span>
       <h3>Take your data with you.</h3>
-      <p>Short-term data passes covering 106 countries — every EU and Caribbean nation included — across the Americas, Europe, Asia, the Middle East, Africa and Oceania. Pick a continent, then a destination, to see pricing, included calls &amp; texts, and network generation.</p>
+      <p>Short-term data passes covering 114 countries — every EU and Caribbean nation included — across the Americas, Europe, Asia, the Middle East, Africa and Oceania. Pick a continent, then a destination, to see pricing, included calls &amp; texts, and network generation.</p>
     </div>
 
     <!--
@@ -849,34 +847,34 @@ const homePlans = [
   {name:"Home 100", network:"5G", down:100, up:20, price:15000, featured:true, badge:"⭐"},
 ];
 const mobilePrepaid = {
-  headers:["Plan","Validity","Data","Local Voice","SMS","5G","5G+","Price (GYD)"],
+  headers:["Plan","Validity","Data","Local Voice","SMS","Intl SMS","Intl Calls","5G","5G+","Price (GYD)"],
   rows:[
-    ["Quick 0.5","12 hours","2 GB","5 mins on-net + 0 mins off-net","0",1,0,140],
-    ["Quick 1","1 day","5 GB","10 mins on-net + 5 mins off-net","5",1,0,300],
-    ["Quick 3","3 days","7 GB","20 mins on-net + 7 mins off-net","7",1,0,540],
-    ["Quick 7","7 days","15 GB","30 mins on-net + 10 mins off-net","10",1,0,760],
-    ["Quick Voice 7","7 days","—","80 mins on-net + 60 mins off-net","60",0,0,960],
-    ["Weekly Max","7 days","30 GB","60 mins on-net + 30 mins off-net","30",1,1,1260],
+    ["Quick 0.5","12 hours","2 GB","5 mins on-net + 0 mins off-net","0","0","0 mins",1,0,140],
+    ["Quick 1","1 day","5 GB","10 mins on-net + 5 mins off-net","5","1","0 mins",1,0,300],
+    ["Quick 3","3 days","7 GB","20 mins on-net + 7 mins off-net","7","3","0 mins",1,0,540],
+    ["Quick 7","7 days","15 GB","30 mins on-net + 10 mins off-net","10","5","0 mins",1,0,760],
+    ["Quick Voice 7","7 days","—","80 mins on-net + 60 mins off-net","60","15","10 mins",0,0,960],
+    ["Weekly Max","7 days","30 GB","60 mins on-net + 30 mins off-net","30","10","5 mins",1,1,1260],
   ]
 };
 const mobileThirty = {
-  headers:["Plan","Data","Local Voice","SMS","5G","5G+","Price (GYD)"],
+  headers:["Plan","Data","Local Voice","SMS","Intl SMS","Intl Calls","5G","5G+","Price (GYD)"],
   rows:[
-    ["Connect 15","15 GB","100 mins on-net + 25 mins off-net","100",1,0,1500],
-    ["Connect 30","30 GB","200 mins on-net + 50 mins off-net","200",1,0,2260],
-    ["Connect 60","60 GB","300 mins on-net + 100 mins off-net","300",1,0,3260],
-    ["Connect 100","100 GB","500 mins on-net + 250 mins off-net","500",1,1,4000],
-    ["Connect 150","150 GB","Unlimited on-net + 600 mins off-net","600",1,1,5000],
-    ["Connect 250 🔥","250 GB","Unlimited on-net + 1,000 mins off-net","1,000",1,1,6240],
-    ["Connect 500","500 GB","Unlimited local","Unlimited",1,1,7500],
+    ["Connect 15","15 GB","100 mins on-net + 25 mins off-net","100","10","5 mins",1,0,1500],
+    ["Connect 30","30 GB","200 mins on-net + 50 mins off-net","200","20","10 mins",1,0,2260],
+    ["Connect 60","60 GB","300 mins on-net + 100 mins off-net","300","30","15 mins",1,1,3260],
+    ["Connect 100","100 GB","500 mins on-net + 250 mins off-net","500","40","20 mins",1,1,4000],
+    ["Connect 150","150 GB","Unlimited on-net + 600 mins off-net","600","50","25 mins",1,1,5000],
+    ["Connect 250 🔥","250 GB","Unlimited on-net + 1,000 mins off-net","1,000","100","45 mins",1,1,6240],
+    ["Connect 500","500 GB","Unlimited local","Unlimited","100","45 mins",1,1,7500],
   ]
 };
 const mobileNinety = {
-  headers:["Plan","Data","Local Voice","SMS","5G","5G+","Price (GYD)"],
+  headers:["Plan","Data","Local Voice","SMS","Intl SMS","Intl Calls","5G","5G+","Price (GYD)"],
   rows:[
-    ["Insane 90","500 GB","Unlimited on-net + 1,000 off-net","1,000",1,1,9500],
-    ["Insane 90 Voice","-","Unlimited","Unlimited",0,0,6500],
-    ["Insane Unlimited 90","Unlimited","Unlimited local","Unlimited",1,1,14000],
+    ["Insane 90","500 GB","Unlimited on-net + 1,000 off-net","1,000","100","30 mins",1,1,9500],
+    ["Insane 90 Voice","-","Unlimited","Unlimited","150","50 mins",0,0,6500],
+    ["Insane Unlimited 90","Unlimited","Unlimited local","Unlimited","250","60 mins",1,1,14000],
   ]
 };
 
@@ -948,16 +946,18 @@ function renderPlanGrid(elId, dataset){
       <div class="pcell mono">${r[1]}</div>
       <div class="pcell">${r[2]}</div>
       <div class="pcell">${r[3]}</div>
-      <div class="pcell">${r[4] ? tickYes : tickNo}</div>
-      <div class="pcell">${r[5] ? tickYes : tickNo}</div>
-      <div class="pcell price">$${gyd(r[6])}</div>
+      <div class="pcell">${r[4]}</div>
+      <div class="pcell">${r[5]}</div>
+      <div class="pcell ctr">${r[6] ? tickYes : tickNo}</div>
+      <div class="pcell ctr">${r[7] ? tickYes : tickNo}</div>
+      <div class="pcell price">$${gyd(r[8])}</div>
     </div>`;
   }).join('');
   el.innerHTML = `<div class="ptable-inner">${head}${rows}</div>`;
 }
 
 /* Prepaid/short-term plans have an extra Validity column and split Local
-   Voice / SMS columns, so they use their own 8-column grid template. */
+   Voice / SMS columns, so they use their own 10-column grid template. */
 function renderPrepaidGrid(elId, dataset){
   const el = document.getElementById(elId);
   const head = `<div class="ptable-row prepaid8 head">${dataset.headers.map(h=>headerCell(h)).join('')}</div>`;
@@ -968,9 +968,11 @@ function renderPrepaidGrid(elId, dataset){
       <div class="pcell mono">${r[2]}</div>
       <div class="pcell">${r[3]}</div>
       <div class="pcell">${r[4]}</div>
-      <div class="pcell">${r[5] ? tickYes : tickNo}</div>
-      <div class="pcell">${r[6] ? tickYes : tickNo}</div>
-      <div class="pcell price">$${gyd(r[7])}</div>
+      <div class="pcell">${r[5]}</div>
+      <div class="pcell">${r[6]}</div>
+      <div class="pcell ctr">${r[7] ? tickYes : tickNo}</div>
+      <div class="pcell ctr">${r[8] ? tickYes : tickNo}</div>
+      <div class="pcell price">$${gyd(r[9])}</div>
     </div>`;
   }).join('');
   el.innerHTML = `<div class="ptable-inner prepaid8-inner">${head}${rows}</div>`;
@@ -1090,7 +1092,7 @@ const roamCountries = {
   /* ---- North America ---- */
   usa: {
     code:"us", name:"United States", short:"USA", continent:"North America",
-    provider:"T-Mobile, Verizon", generation:"5G roaming where available, 4G/4G+",
+    provider:"T-Mobile, Verizon, AT&T", generation:"5G roaming where available, 4G/4G+",
     note:"Includes all U.S. territories — Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa and the Northern Mariana Islands.",
     data:[3,6,12,20,30,40], price:[4500,6500,9500,15500,19500,25500],
   },
@@ -1108,6 +1110,11 @@ const roamCountries = {
     code:"pa", name:"Panama", continent:"North America",
     provider:"+Móvil, Tigo", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  costarica: {
+    code:"cr", name:"Costa Rica", continent:"North America",
+    provider:"Claro, Liberty", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   /* ---- EU ---- */
   eu: {
@@ -1193,6 +1200,16 @@ const roamCountries = {
     provider:"Antel, Claro Uruguay", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
+  paraguay: {
+    code:"py", name:"Paraguay", continent:"South America",
+    provider:"Claro", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  bolivia: {
+    code:"bo", name:"Bolivia", continent:"South America",
+    provider:"Entel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
   /* ---- Asia (incl. Middle East) ---- */
   india: {
     code:"in", name:"India", continent:"Asia",
@@ -1217,6 +1234,11 @@ const roamCountries = {
   kuwait: {
     code:"kw", name:"Kuwait", continent:"Asia",
     provider:"Zain Kuwait", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  saudiarabia: {
+    code:"sa", name:"Saudi Arabia", continent:"Asia",
+    provider:"stc (Saudi Telecom Company), Mobily (Etihad Etisalat)", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   philippines: {
@@ -1252,6 +1274,11 @@ const roamCountries = {
   maldives: {
     code:"mv", name:"Maldives", continent:"Asia",
     provider:"Dhiraagu, Ooredoo Maldives", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  uzbekistan: {
+    code:"uz", name:"Uzbekistan", continent:"Asia",
+    provider:"Ucell, Mobiuz", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   macao: {
@@ -1330,6 +1357,11 @@ const roamCountries = {
     provider:"Econet Wireless Zimbabwe", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
+  botswana: {
+    code:"bw", name:"Botswana", continent:"Africa",
+    provider:"Orange Botswana", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
   mali: {
     code:"ml", name:"Mali", continent:"Africa",
     provider:"Orange Mali, Malitel (Sotelma)", generation:"5G roaming where available, 4G/4G+",
@@ -1349,6 +1381,16 @@ const roamCountries = {
   fiji: {
     code:"fj", name:"Fiji", continent:"Oceania",
     provider:"Vodafone Fiji, Digicel Fiji", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  papuanewguinea: {
+    code:"pg", name:"Papua New Guinea", continent:"Oceania",
+    provider:"Digicel PNG", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  vanuatu: {
+    code:"vu", name:"Vanuatu", continent:"Oceania",
+    provider:"Digicel Vanuatu", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   tuvalu: {
