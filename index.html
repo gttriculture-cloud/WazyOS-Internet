@@ -536,7 +536,7 @@ footer{border-top:1px solid var(--line-soft); padding:60px clamp(20px,5vw,64px) 
       <div class="sub-head reveal">
         <span class="sub-eyebrow">Fiber</span>
         <h3>Fiber to the home. Actually unlimited.</h3>
-        <p>Whether you're a business or residential customer, we've got the best plans for you. Symmetrical speeds on every tier from Fiber 1G up. Pick a plan by what you actually do online — the bar below shows real headroom.</p>
+        <p>Whether you're a business or residential customer, we've got the best plans for you. Symmetrical upload and download speeds on every tier. Pick a plan by what you actually do online — the bar below shows real headroom.</p>
       </div>
       <div class="plan-grid reveal-stagger" id="fiberGrid"></div>
     </div>
@@ -677,19 +677,22 @@ footer{border-top:1px solid var(--line-soft); padding:60px clamp(20px,5vw,64px) 
     <div class="sub-head reveal">
       <span class="sub-eyebrow">Roaming</span>
       <h3>Take your data with you.</h3>
-      <p>Short-term data passes covering 114 countries — every EU and Caribbean nation included — across the Americas, Europe, Asia, the Middle East, Africa and Oceania. Pick a continent, then a destination, to see pricing, included calls &amp; texts, and network generation.</p>
+      <p>Short-term data passes covering <span id="roamCount">120</span> countries — every EU and Caribbean nation included — across the Americas, Europe, Asia, the Middle East, Africa and Oceania. Pick a continent, then a destination, to see pricing, included calls &amp; texts, and network generation.</p>
     </div>
 
     <!--
       MAINTENANCE NOTE: when adding new roaming destinations, add them to the
       roamCountries object below with a "continent" of one of: "Caribbean",
-      "North America", "EU", "Europe", "South America", "Asia", "Africa",
-      "Oceania". Caribbean and EU are kept separate from North America and
-      Europe on purpose — don't merge them. Within a continent, keep entries
-      roughly ordered by popularity among Guyanese travellers (an educated
-      estimate is fine). Continent tab order is Caribbean, North America,
-      EU, Europe, South America, Asia (incl. Middle East), Africa, Oceania —
-      both bars are rendered from data, so no HTML edits are needed here.
+      "North America", "Europe", "South America", "Asia", "Africa",
+      "Oceania". The Caribbean is kept separate from North America on
+      purpose — don't merge them. The EU pass sits under the "Europe" tab.
+      Each Caribbean country has its own entry; CARICOM members and
+      associates use the Caribbean price list. Within a continent, keep
+      entries roughly ordered by popularity among Guyanese travellers (an
+      educated estimate is fine). Continent tab order is Caribbean, North
+      America, Europe, South America, Asia (incl. Middle East), Africa,
+      Oceania — both bars and the destination count are rendered from data,
+      so no HTML edits are needed here.
     -->
     <div class="tabs" id="roamContinentBar"></div>
     <div class="tabs" id="roamCountryBar"></div>
@@ -831,20 +834,18 @@ function gyd(n){ return roundTo20(n).toLocaleString(); }
 
 /* ============ DATA ============ */
 const fiberPlans = [
-  {name:"Fiber 50", down:50, up:25, price:4200},
-  {name:"Fiber 100", down:100, up:50, price:6499},
-  {name:"Fiber 300", down:300, up:150, price:8999},
-  {name:"Fiber 500", down:500, up:250, price:10999},
-  {name:"Fiber 1G", down:1000, up:1000, price:17999},
-  {name:"Fiber 2G", down:2000, up:2000, price:24999},
-  {name:"Fiber 4G", down:4000, up:4000, price:39999, featured:true},
-  {name:"Fiber 8G", down:8000, up:8000, price:69999},
+  {name:"Fiber 300", down:300, up:300, price:8200},
+  {name:"Fiber 500", down:500, up:500, price:9500},
+  {name:"Fiber 700", down:700, up:700, price:11500},
+  {name:"Fiber 1G", down:1000, up:1000, price:17800},
+  {name:"Fiber 4G", down:4000, up:4000, price:35000, featured:true},
+  {name:"Fiber 8G", down:8000, up:8000, price:60000},
 ];
 const homePlans = [
   {name:"Home 10", network:"4G/5G", down:10, up:5, price:4000},
-  {name:"Home 20", network:"4G/5G", down:20, up:10, price:5999},
-  {name:"Home 50", network:"4G/5G", down:50, up:15, price:9500},
-  {name:"Home 100", network:"5G", down:100, up:20, price:15000, featured:true, badge:"⭐"},
+  {name:"Home 20", network:"4G/5G", down:20, up:7, price:6500},
+  {name:"Home 50", network:"4G/5G", down:50, up:10, price:9600},
+  {name:"Home 70", network:"5G", down:70, up:15, price:16000, featured:true, badge:"⭐"},
 ];
 const mobilePrepaid = {
   headers:["Plan","Validity","Data","Local Voice","SMS","Intl SMS","Intl Calls","5G","5G+","Price (GYD)"],
@@ -860,21 +861,20 @@ const mobilePrepaid = {
 const mobileThirty = {
   headers:["Plan","Data","Local Voice","SMS","Intl SMS","Intl Calls","5G","5G+","Price (GYD)"],
   rows:[
-    ["Connect 15","15 GB","100 mins on-net + 25 mins off-net","100","10","5 mins",1,0,1500],
-    ["Connect 30","30 GB","200 mins on-net + 50 mins off-net","200","20","10 mins",1,0,2260],
-    ["Connect 60","60 GB","300 mins on-net + 100 mins off-net","300","30","15 mins",1,1,3260],
-    ["Connect 100","100 GB","500 mins on-net + 250 mins off-net","500","40","20 mins",1,1,4000],
-    ["Connect 150","150 GB","Unlimited on-net + 600 mins off-net","600","50","25 mins",1,1,5000],
-    ["Connect 250 🔥","250 GB","Unlimited on-net + 1,000 mins off-net","1,000","100","45 mins",1,1,6240],
-    ["Connect 500","500 GB","Unlimited local","Unlimited","100","45 mins",1,1,7500],
+    ["Connect 30","30 GB","200 mins on-net + 50 mins off-net","200","20","10 mins",1,0,3500],
+    ["Connect 60","60 GB","300 mins on-net + 100 mins off-net","300","30","15 mins",1,0,4500],
+    ["Connect 100","100 GB","500 mins on-net + 250 mins off-net","500","40","20 mins",1,1,5500],
+    ["Connect 250 🔥","250 GB","Unlimited on-net + 1,000 mins off-net","1,000","100","45 mins",1,1,7000],
+    ["Connect 500","500 GB","Unlimited local","Unlimited","100","45 mins",1,1,7700],
   ]
 };
 const mobileNinety = {
   headers:["Plan","Data","Local Voice","SMS","Intl SMS","Intl Calls","5G","5G+","Price (GYD)"],
   rows:[
-    ["Insane 90","500 GB","Unlimited on-net + 1,000 off-net","1,000","100","30 mins",1,1,9500],
-    ["Insane 90 Voice","-","Unlimited","Unlimited","150","50 mins",0,0,6500],
-    ["Insane Unlimited 90","Unlimited","Unlimited local","Unlimited","250","60 mins",1,1,14000],
+    ["Insane 90 Lite","250 GB","Unlimited on-net + 500 off-net","500","50","10 mins",1,0,10000],
+    ["Insane 90","500 GB","Unlimited on-net + 1,000 off-net","1,000","100","30 mins",1,1,11500],
+    ["Insane 90 Voice","-","Unlimited","Unlimited","150","50 mins",0,0,7500],
+    ["Insane 90 Unlimited","Unlimited","Unlimited local","Unlimited","250","60 mins",1,1,16000],
   ]
 };
 
@@ -1014,80 +1014,150 @@ const euCountries = [
   ["Slovenia","Telekom Slovenije"],["Spain","Movistar"],["Sweden","Tele2"],
 ];
 
-const caricomCountries = [
-  ["Antigua and Barbuda","FLOW and Digicel"],
-  ["The Bahamas","BTC and Aliv"],
-  ["Barbados","FLOW and Digicel"],
-  ["Belize","Digi (BTL) and Smart"],
-  ["Dominica","FLOW and Digicel"],
-  ["Grenada","FLOW and Digicel"],
-  ["Guyana","Home network — no roaming charges"],
-  ["Haiti","Digicel and Natcom"],
-  ["Jamaica","FLOW and Digicel"],
-  ["Montserrat","FLOW and Digicel"],
-  ["Saint Kitts and Nevis","FLOW and Digicel"],
-  ["Saint Lucia","FLOW and Digicel"],
-  ["Saint Vincent and the Grenadines","FLOW and Digicel"],
-  ["Suriname","Telesur and Digicel"],
-  ["Trinidad and Tobago","bmobile (TSTT) and Digicel"],
-];
-const caribbeanAssociates = [
-  ["Anguilla","FLOW and Digicel"],
-  ["Bermuda","One Communications and Digicel"],
-  ["British Virgin Islands","FLOW and Digicel"],
-  ["Cayman Islands","FLOW and Digicel"],
-  ["Curaçao","FLOW (formerly UTS, Chippie) and Digicel"],
-  ["Turks and Caicos Islands","FLOW and Digi (TCI)"],
-  ["Martinique","Orange Caraïbe and SFR Caraïbe"],
-  ["French Guiana","Orange Caraïbe and SFR Caraïbe"],
-];
-
 // MAINTENANCE NOTE: this object is the single source of truth for both the
 // continent bar and the country bar — both are rendered from it, so no HTML
 // edits are needed when adding a destination. Give each entry a "continent"
-// of one of: "Caribbean", "North America", "EU", "Europe", "South America",
-// "Asia" (incl. Middle East), "Africa", "Oceania". Keep Caribbean and EU
-// separate from North America and Europe. Within a continent, keep entries
-// roughly ordered by popularity among Guyanese travellers (an educated
-// estimate is fine). Use "code" (ISO 3166-1 alpha-2) for the flag image;
-// only the Caribbean region entry has no single flag, so it uses "flag"
+// of one of: "Caribbean", "North America", "Europe", "South America",
+// "Asia" (incl. Middle East), "Africa", "Oceania". Keep the Caribbean
+// separate from North America; the EU pass lives under "Europe". Within a
+// continent, keep entries roughly ordered by popularity among Guyanese
+// travellers (an educated estimate is fine). Use "code" (ISO 3166-1
+// alpha-2) for the flag image; an entry with no single flag can use "flag"
 // (an emoji) instead. Add "short" for a shorter button label if the full
-// "name" is long (e.g. "USA" instead of "United States").
+// "name" is long (e.g. "USA" instead of "United States"). Add "note" for a
+// line shown under the destination name. Entries with "countryLists" count
+// each listed country toward the destination total.
 const roamCountries = {
-  /* ---- Caribbean ---- */
-  caribbean: {
-    flag:"🌴", name:"Caribbean", continent:"Caribbean",
-    provider:"FLOW, Digicel and local partners across the region", generation:"5G roaming where available, 4G/4G+",
+  /* ---- Caribbean (CARICOM members & associates use Caribbean pricing) ---- */
+  trinidad: {
+    code:"tt", name:"Trinidad and Tobago", short:"Trinidad &amp; Tobago", continent:"Caribbean",
+    provider:"bmobile (TSTT), Digicel", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
-    countryLists:[
-      {title:"CARICOM member states", list:caricomCountries},
-      {title:"Associate members", list:caribbeanAssociates},
-    ],
+  },
+  barbados: {
+    code:"bb", name:"Barbados", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  suriname: {
+    code:"sr", name:"Suriname", continent:"Caribbean",
+    provider:"Telesur, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  jamaica: {
+    code:"jm", name:"Jamaica", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  antigua: {
+    code:"ag", name:"Antigua and Barbuda", short:"Antigua &amp; Barbuda", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  stlucia: {
+    code:"lc", name:"Saint Lucia", short:"St Lucia", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  stvincent: {
+    code:"vc", name:"Saint Vincent and the Grenadines", short:"St Vincent", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  grenada: {
+    code:"gd", name:"Grenada", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  stkitts: {
+    code:"kn", name:"Saint Kitts and Nevis", short:"St Kitts &amp; Nevis", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  dominica: {
+    code:"dm", name:"Dominica", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  bahamas: {
+    code:"bs", name:"The Bahamas", short:"Bahamas", continent:"Caribbean",
+    provider:"BTC, Aliv", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  belize: {
+    code:"bz", name:"Belize", continent:"Caribbean",
+    provider:"Digi (BTL), Smart", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
   },
   dominicanrepublic: {
     code:"do", name:"Dominican Republic", continent:"Caribbean",
     provider:"Claro, Altice", generation:"5G roaming where available, 4G/4G+",
-    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
   },
   aruba: {
     code:"aw", name:"Aruba", continent:"Caribbean",
     provider:"Setar, Digicel", generation:"5G roaming where available, 4G/4G+",
-    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
   },
-  cuba: {
-    code:"cu", name:"Cuba", continent:"Caribbean",
-    provider:"ETECSA", generation:"5G roaming where available, 4G/4G+",
-    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  curacao: {
+    code:"cw", name:"Curaçao", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
   },
   sintmaarten: {
     code:"sx", name:"Sint Maarten", continent:"Caribbean",
     provider:"FLOW", generation:"5G roaming where available, 4G/4G+",
-    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
   },
-  belize: {
-    code:"bz", name:"Belize", continent:"Caribbean",
-    provider:"Digicel, Smart", generation:"5G roaming where available, 4G/4G+",
-    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  cuba: {
+    code:"cu", name:"Cuba", continent:"Caribbean",
+    provider:"ETECSA", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  cayman: {
+    code:"ky", name:"Cayman Islands", short:"Cayman", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  haiti: {
+    code:"ht", name:"Haiti", continent:"Caribbean",
+    provider:"Digicel, Natcom", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  martinique: {
+    code:"mq", name:"Martinique", continent:"Caribbean",
+    provider:"Orange Caraïbe, SFR Caraïbe", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  frenchguiana: {
+    code:"gf", name:"French Guiana", continent:"Caribbean",
+    provider:"Orange Caraïbe, SFR Caraïbe", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  bvi: {
+    code:"vg", name:"British Virgin Islands", short:"BVI", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  turkscaicos: {
+    code:"tc", name:"Turks and Caicos Islands", short:"Turks &amp; Caicos", continent:"Caribbean",
+    provider:"FLOW, Digi (TCI)", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  anguilla: {
+    code:"ai", name:"Anguilla", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  montserrat: {
+    code:"ms", name:"Montserrat", continent:"Caribbean",
+    provider:"FLOW, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
+  },
+  bermuda: {
+    code:"bm", name:"Bermuda", continent:"Caribbean",
+    provider:"One Communications, Digicel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[1500,2500,4000,6500,8500,10500],
   },
   /* ---- North America ---- */
   usa: {
@@ -1116,18 +1186,17 @@ const roamCountries = {
     provider:"Claro, Liberty", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
-  /* ---- EU ---- */
-  eu: {
-    code:"eu", name:"European Union", short:"EU", continent:"EU",
-    provider:"27 national partners — see full list below", generation:"5G roaming where available, 4G/4G+",
-    data:[3,6,12,20,30,40], price:[4500,6500,7500,14500,18500,22500],
-    countryLists:[{title:"EU member states & network partners", list:euCountries}],
-  },
-  /* ---- Europe (non-EU) ---- */
+  /* ---- Europe (incl. EU) ---- */
   uk: {
     code:"gb", name:"United Kingdom", short:"UK", continent:"Europe",
     provider:"EE", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[4500,6500,7500,14500,18500,22500],
+  },
+  eu: {
+    code:"eu", name:"European Union", short:"EU", continent:"Europe",
+    provider:"27 national partners — see full list below", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[4500,6500,7500,14500,18500,22500],
+    countryLists:[{title:"EU member states & network partners", list:euCountries}],
   },
   switzerland: {
     code:"ch", name:"Switzerland", continent:"Europe",
@@ -1157,6 +1226,11 @@ const roamCountries = {
   albania: {
     code:"al", name:"Albania", continent:"Europe",
     provider:"Vodafone Albania", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  belarus: {
+    code:"by", name:"Belarus", continent:"Europe",
+    provider:"MTS Belarus", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   /* ---- South America ---- */
@@ -1219,6 +1293,7 @@ const roamCountries = {
   china: {
     code:"cn", name:"China", continent:"Asia",
     provider:"China Mobile", generation:"5G roaming where available, 4G/4G+",
+    note:"*Includes Hainan Province.",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   qatar: {
@@ -1306,6 +1381,16 @@ const roamCountries = {
     provider:"SK Telecom", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
+  vietnam: {
+    code:"vn", name:"Vietnam", continent:"Asia",
+    provider:"Viettel", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  myanmar: {
+    code:"mm", name:"Myanmar", continent:"Asia",
+    provider:"ATOM", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
   /* ---- Africa ---- */
   nigeria: {
     code:"ng", name:"Nigeria", continent:"Africa",
@@ -1365,6 +1450,26 @@ const roamCountries = {
   mali: {
     code:"ml", name:"Mali", continent:"Africa",
     provider:"Orange Mali, Malitel (Sotelma)", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  gambia: {
+    code:"gm", name:"Gambia", continent:"Africa",
+    provider:"Africell Gambia", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  capeverde: {
+    code:"cv", name:"Cape Verde", continent:"Africa",
+    provider:"CV Telecom", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  eswatini: {
+    code:"sz", name:"Eswatini", continent:"Africa",
+    provider:"Eswatini Mobile", generation:"5G roaming where available, 4G/4G+",
+    data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
+  },
+  comoros: {
+    code:"km", name:"Comoros", continent:"Africa",
+    provider:"Comores Telecom", generation:"5G roaming where available, 4G/4G+",
     data:[3,6,12,20,30,40], price:[3500,5500,8500,13500,17500,21500],
   },
   /* ---- Oceania ---- */
@@ -1451,7 +1556,7 @@ function renderRoamTable(key){
     listEl.innerHTML = '';
   }
 }
-const continentOrder = ["Caribbean","North America","EU","Europe","South America","Asia","Africa","Oceania"];
+const continentOrder = ["Caribbean","North America","Europe","South America","Asia","Africa","Oceania"];
 
 function renderContinentBar(){
   const bar = document.getElementById('roamContinentBar');
@@ -1487,6 +1592,8 @@ function renderCountryBar(continent){
 
 renderContinentBar();
 renderCountryBar(continentOrder[0]);
+document.getElementById('roamCount').textContent =
+  Object.values(roamCountries).reduce((n,c)=>n + (c.countryLists ? c.countryLists.reduce((m,g)=>m+g.list.length,0) : 1), 0);
 
 /* ============ SCROLL PROGRESS ============ */
 const progress = document.getElementById('progress');
